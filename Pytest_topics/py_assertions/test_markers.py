@@ -5,6 +5,7 @@ import pytest
 def test_str01():
     num  = 9/4
     s1 = "I like " + 'pytest automation'
+    print(s1)   #debug statement
     assert str(num) == '2.25'
     assert s1 == 'I like pytest automation'
     assert s1 + str(num) == 'I like pytest automation2.25'
