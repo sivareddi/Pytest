@@ -9,7 +9,8 @@ Pytest automation framework practice
 │   ├── test_module01.py          # Basic arithmetic assertions
 │   └── py_assertions/
 │       ├── test_module01.py      # Assertions on values, strings and lists
-│       └── test_markers.py       # String tests grouped with markers
+│       ├── test_markers.py       # String tests grouped with markers
+│       └── test_parameterize.py  # Parametrized tests
 ├── pytest.ini                    # Pytest config and marker registration
 ├── requirements.txt
 ├── LICENSE
@@ -72,9 +73,24 @@ pytest -m "stringcases and not sanity"  # combine conditions
 pytest -m "sanity or edgecases"
 ```
 
+## Parametrized tests
+
+`@pytest.mark.parametrize` runs one test function once for each value in a list. `test_parameterize.py` has two examples:
+
+| Test           | Check                          | Values                                   | Fails on |
+|----------------|--------------------------------|------------------------------------------|----------|
+| `test_param01` | number is greater than 50      | `82`, `75`, `45`, `68`                   | `45`     |
+| `test_param02` | string is longer than 5 characters | `python`, `program`, `language`, `easy` | `easy`   |
+
+```bash
+pytest Pytest_topics/py_assertions/test_parameterize.py -v       # each value listed separately
+pytest Pytest_topics/py_assertions/test_parameterize.py -s       # show print output
+pytest "Pytest_topics/py_assertions/test_parameterize.py::test_param01[45]"  # one value
+```
+
 ## Expected results
 
-Some tests fail on purpose to show how pytest reports failed assertions. A full run currently gives **17 passed, 9 failed**.
+Some tests fail on purpose to show how pytest reports failed assertions. A full run currently gives **23 passed, 11 failed**.
 
 ## Topics covered
 
@@ -86,6 +102,7 @@ Some tests fail on purpose to show how pytest reports failed assertions. A full 
 - List comparison order
 - String concatenation, indexing, slicing and splitting
 - Registering and selecting tests with markers
+- Data-driven tests with `parametrize`
 - A test fails if any one of its assertions fails
 
 ## License
