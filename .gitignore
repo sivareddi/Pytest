@@ -6,3 +6,6 @@ gitcommands.md
 __pycache__/
 *.pyc
 .pytest_cache/
+
+# IDE
+.idea/
