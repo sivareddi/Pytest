@@ -8,7 +8,9 @@ Pytest automation framework practice
 ├── Pytest_topics/
 │   ├── test_module01.py          # Basic arithmetic assertions
 │   └── py_assertions/
-│       └── test_module01.py      # Assertions on values, strings and lists
+│       ├── test_module01.py      # Assertions on values, strings and lists
+│       └── test_markers.py       # String tests grouped with markers
+├── pytest.ini                    # Pytest config and marker registration
 ├── requirements.txt
 ├── LICENSE
 └── README.md
@@ -52,9 +54,27 @@ pytest Pytest_topics/test_module01.py           # one file
 pytest Pytest_topics/test_module01.py::test_a1  # one test
 ```
 
+## Markers
+
+Custom markers are registered in `pytest.ini`.
+
+| Marker        | Purpose        | Tests |
+|---------------|----------------|-------|
+| `smoke`       | Smoke tests    | 0     |
+| `sanity`      | Sanity tests   | 3     |
+| `stringcases` | String tests   | 9     |
+| `edgecases`   | Edge cases     | 3     |
+
+```bash
+pytest --markers                        # list available markers
+pytest -m sanity                        # run one group
+pytest -m "stringcases and not sanity"  # combine conditions
+pytest -m "sanity or edgecases"
+```
+
 ## Expected results
 
-Some tests fail on purpose to show how pytest reports failed assertions. A full run currently gives **11 passed, 9 failed**.
+Some tests fail on purpose to show how pytest reports failed assertions. A full run currently gives **17 passed, 9 failed**.
 
 ## Topics covered
 
@@ -64,6 +84,8 @@ Some tests fail on purpose to show how pytest reports failed assertions. A full 
 - String equality and substring checks with `in`
 - Membership checks in lists and `divmod` results
 - List comparison order
+- String concatenation, indexing, slicing and splitting
+- Registering and selecting tests with markers
 - A test fails if any one of its assertions fails
 
 ## License
