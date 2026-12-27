@@ -1,17 +1,19 @@
+import pytest
 
+@pytest.mark.sanity
 def test_a1():
     assert 4!= 3
     assert 4 > 3
 
 def test_a2():
     assert 1
-
+@pytest.mark.edgecases
 def test_a3():
     assert 0        #Fail, 0 is considered as Fail
 
 def test_a4():
     assert True
-
+@pytest.mark.edgecases
 def test_a5():
     assert False    ##Fail, False is considered as Fail
 
@@ -30,12 +32,14 @@ def test_a9():
 def test_a10():
     assert 1 in divmod(9,5)  #Pass Out put as a set with (dividend, reminder) - (1,4)
 
+@pytest.mark.stringcases
 def test_a11():
     assert 'put' in "This is pytest" #Fail
 
+@pytest.mark.stringcases
 def test_a12():
     assert 'pyt' in "This is pytest" #Pass
-
+@pytest.mark.stringcases
 def test_a13():
     assert 'put' in "This is pytest"     # This is Fail
     assert 'pyt' in "This is pytest"     # Pass: If one of the assertions fail in a test, test as a whole is marked as Fail.
