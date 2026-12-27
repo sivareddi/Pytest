@@ -1,0 +1,8 @@
+# Local reference notes
+gitcommands.md
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
