@@ -9,7 +9,7 @@ import pytest
 ], ids=[
     "Valid_Card_Payment",
     "Valid_UPI_Payment",
-    "Zero_Payment_Invalid",
+    "Zero_Amount_Rejected",
     "Negative_UPI_Payment",
     "Unsupported_Payment_Method"
 ])
