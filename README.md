@@ -10,7 +10,10 @@ Pytest automation framework practice
 │   └── py_assertions/
 │       ├── test_module01.py      # Assertions on values, strings and lists
 │       ├── test_markers.py       # String tests grouped with markers
-│       └── test_parameterize.py  # Parametrized tests
+│       ├── test_parameterize.py  # Basic parametrized tests
+│       ├── test_parametrize_ecommerce_order_validation.py  # Order amount rules
+│       ├── test_parametrize_login_api_validation.py        # Login status codes
+│       └── test_fixtures.py      # Fixture example
 ├── pytest.ini                    # Pytest config and marker registration
 ├── requirements.txt
 ├── LICENSE
@@ -75,7 +78,7 @@ pytest -m "sanity or edgecases"
 
 ## Parametrized tests
 
-`@pytest.mark.parametrize` runs one test function once for each value in a list. `test_parameterize.py` has two examples:
+`@pytest.mark.parametrize` runs one test function once for each value in a list. `test_parameterize.py` has two basic examples:
 
 | Test           | Check                          | Values                                   | Fails on |
 |----------------|--------------------------------|------------------------------------------|----------|
@@ -88,9 +91,41 @@ pytest Pytest_topics/py_assertions/test_parameterize.py -s       # show print ou
 pytest "Pytest_topics/py_assertions/test_parameterize.py::test_param01[45]"  # one value
 ```
 
+### E-commerce order validation
+
+`test_parametrize_ecommerce_order_validation.py` checks `validate_order`, which accepts any amount above zero and rejects zero or negative amounts.
+
+| Order amount | Accepted |
+|--------------|----------|
+| `15000`      | yes      |
+| `10000`      | yes      |
+| `5000`       | yes      |
+| `0`          | no       |
+| `-1000`      | no       |
+
+### Login status codes
+
+`test_parametrize_login_api_validation.py` checks a simulated `login` function. No real API is called.
+
+| Username | Password   | Expected status |
+|----------|------------|-----------------|
+| `admin`  | `admin123` | 200             |
+| `wrong`  | `admin123` | 401             |
+| `admin`  | `wrong123` | 401             |
+| empty    | empty      | 400             |
+
+## Fixtures
+
+A fixture supplies setup data to tests. A test receives it by naming the fixture as a parameter. In `test_fixtures.py`, the `user_data` fixture returns a dummy username and password used by `test_username` and `test_password`.
+
+```bash
+pytest Pytest_topics/py_assertions/test_fixtures.py -v
+pytest --fixtures Pytest_topics/py_assertions/test_fixtures.py   # list available fixtures
+```
+
 ## Expected results
 
-Some tests fail on purpose to show how pytest reports failed assertions. A full run currently gives **23 passed, 11 failed**.
+Some tests fail on purpose to show how pytest reports failed assertions. A full run currently gives **34 passed, 11 failed**.
 
 ## Topics covered
 
@@ -102,7 +137,8 @@ Some tests fail on purpose to show how pytest reports failed assertions. A full 
 - List comparison order
 - String concatenation, indexing, slicing and splitting
 - Registering and selecting tests with markers
-- Data-driven tests with `parametrize`
+- Data-driven tests with `parametrize`, including multiple arguments per case
+- Sharing setup data with fixtures
 - A test fails if any one of its assertions fails
 
 ## License
