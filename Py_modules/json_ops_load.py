@@ -7,4 +7,6 @@ with open("example.json", "r") as file_reader:
     print(data.keys())
     print(data.values())
     print(data.items())
-
+print("----------------------------------------")
+for key, value in data.items():
+    print(key, " : " , value)
