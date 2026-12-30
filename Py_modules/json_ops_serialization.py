@@ -10,7 +10,8 @@ dataDict = {
     "noneValue": None
 }
 
-print("Convert python dict to JSON")
+print("Serialization - Convert python dict to JSON")
 resultJSON = json.dumps(dataDict, sort_keys=True, indent=4)
+# resultJSON - JSON format (which is a str)
 print(resultJSON)
 print(type(resultJSON) == str)
